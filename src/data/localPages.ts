@@ -18,7 +18,7 @@ export type LocalPage = {
   /** Real content dates used for WebPage schema and accurate sitemap hints */
   datePublished: string;
   dateModified: string;
-  /** Anchor text for sitewide nav links — keep it exact-match on the keyword */
+  /** Anchor text for sitewide nav links — keep it on this page's own keyword */
   navLabel: string;
   eyebrow: string;
   /** Split so the second half can carry the gradient treatment in the hero */
@@ -45,26 +45,30 @@ export type LocalPage = {
 
 export const localPages: LocalPage[] = [
   {
+    // Supporting page for the homepage, which owns "sell your car Brisbane /
+    // local car buyers". The slug is kept so the URL and its inbound links
+    // stay stable, but the page leads with the firm-offer angle. Do not point
+    // its title, H1, schema names or anchor text back at the exact "cash for
+    // cars Brisbane" head term — tests/region-scope.test.mjs guards this.
     slug: "cash-for-cars-brisbane",
     areaSlug: "brisbane",
-    primaryKeyword: "cash for cars Brisbane",
+    primaryKeyword: "firm offer for your car in Brisbane",
     datePublished: "2026-08-06",
-    dateModified: "2026-09-15",
-    navLabel: "Cash for cars Brisbane",
-    eyebrow: "Cash for cars · Brisbane",
-    h1Lead: "Cash for cars",
+    dateModified: "2026-11-28",
+    navLabel: "Firm car offers Brisbane",
+    eyebrow: "Firm offer · Pickup included",
+    h1Lead: "A firm offer for your car in",
     h1Highlight: "Brisbane",
-    seoTitle: "Cash for Cars Brisbane | Free Quote & Pickup",
+    seoTitle: "Firm Offer for Your Car in Brisbane | Pickup Included",
     seoDescription:
-      "Cash for cars in Brisbane for old, damaged and non-running vehicles. Get a free quote, firm offer, payment before collection and free pickup.",
+      "Get a firm offer for your old, damaged or non-running car in Brisbane. Free quote from local car buyers, pickup included and payment before collection.",
     keywords: [
-      "cash for cars Brisbane",
-      "cash for cars brisbane",
+      "firm offer for your car Brisbane",
+      "car offer Brisbane",
       "sell my car Brisbane",
       "car buyers Brisbane",
       "cash for junk cars Brisbane",
       "cash for unwanted cars Brisbane",
-      "instant cash for cars Brisbane",
       "sell damaged car Brisbane",
     ],
     heroPhoto: "damaged",
@@ -77,8 +81,8 @@ export const localPages: LocalPage[] = [
       { label: "Collection", value: "Included in the offer" },
       { label: "Coverage", value: "Brisbane only" },
     ],
-    serviceName: "Cash for cars in Brisbane",
-    serviceType: ["Cash for cars", "Car buying", "Vehicle valuation"],
+    serviceName: "Firm-offer car buying in Brisbane",
+    serviceType: ["Car buying", "Vehicle valuation"],
     sections: [
       {
         heading: "What a car is actually worth in Brisbane",
@@ -263,7 +267,10 @@ export const localPages: LocalPage[] = [
       },
     ],
     related: [
-      { href: "/cash-for-cars-brisbane", label: "Cash for cars in Brisbane" },
+      {
+        href: "/cash-for-cars-brisbane",
+        label: "A firm offer for your car in Brisbane",
+      },
       {
         href: "/service-areas",
         label: "Brisbane suburbs we collect from",

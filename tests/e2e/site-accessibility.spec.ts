@@ -58,13 +58,13 @@ test("resizing an open menu to desktop restores scrolling and visible focus", as
   await page.evaluate(() => { document.body.style.overflow = "auto"; });
   await page.getByRole("button", { name: "Open navigation" }).click();
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
-  await navigation.getByRole("link", { name: "Cash for cars", exact: true }).focus();
+  await navigation.getByRole("link", { name: "Firm car offers", exact: true }).focus();
 
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(navigation).toBeHidden();
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("auto");
   await expect(
-    page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Cash for cars", exact: true }),
+    page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Firm car offers", exact: true }),
   ).toBeFocused();
   await page.setViewportSize({ width: 667, height: 375 });
   await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
