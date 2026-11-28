@@ -13,7 +13,7 @@ import {
 } from "@/components/icons";
 
 const serviceLinks = [
-  { href: "/cash-for-cars-brisbane", label: "Cash for cars" },
+  { href: "/cash-for-cars-brisbane", label: "Firm car offers" },
   { href: "/car-removal-brisbane", label: "Car removal" },
 ];
 

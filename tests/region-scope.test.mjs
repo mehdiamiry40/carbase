@@ -42,6 +42,18 @@ const nextConfigSource = readFileSync(
   new URL("../next.config.ts", import.meta.url),
   "utf8",
 );
+const layoutSource = readFileSync(
+  new URL("../src/app/layout.tsx", import.meta.url),
+  "utf8",
+);
+const homeSource = readFileSync(
+  new URL("../src/app/page.tsx", import.meta.url),
+  "utf8",
+);
+const localPagesSource = readFileSync(
+  new URL("../src/data/localPages.ts", import.meta.url),
+  "utf8",
+);
 
 test("does not claim a motor dealer licence that has not been verified", () => {
   assert.doesNotMatch(publicSource, /licensed motor dealer/i);
@@ -73,12 +85,37 @@ test("uses one canonical coverage hub and retires former area routes", () => {
 test("keeps distinct search intent for the two Brisbane service pages", () => {
   assert.match(
     publicSource,
-    /seoTitle: "Cash for Cars Brisbane \| Free Quote & Pickup"/,
+    /seoTitle: "Firm Offer for Your Car in Brisbane \| Pickup Included"/,
   );
   assert.match(
     publicSource,
     /seoTitle: "Car Removal Brisbane \| Free Pickup & Quote"/,
   );
+});
+
+test("keeps the homepage as the head-term owner and the offer page in support", () => {
+  // The homepage owns "sell your car Brisbane / local car buyers".
+  assert.match(
+    layoutSource,
+    /default: `Sell Your Car Brisbane \| Local Car Buyers \| \$\{site\.name\}`/,
+  );
+  assert.doesNotMatch(layoutSource, /cash for cars brisbane/i);
+  assert.match(homeSource, /A simpler way to sell your car in Brisbane\./);
+
+  // /cash-for-cars-brisbane keeps its URL but must not lead with the exact
+  // "cash for cars Brisbane" head term in any title, H1, label, schema name
+  // or anchor text that the landing-page data feeds. Comments are stripped so
+  // only rendered strings are checked.
+  const localPagesData = localPagesSource.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(
+    localPagesData,
+    /(?:primaryKeyword|navLabel|eyebrow|h1Lead|seoTitle|seoDescription|serviceName|label):\s*"cash for cars/i,
+  );
+  assert.doesNotMatch(localPagesData, /cash for cars(?: in)? brisbane/i);
+  assert.doesNotMatch(localPagesData, /serviceType: \[[^\]]*"Cash for cars"/i);
+  assert.doesNotMatch(headerSource, /label: "Cash for cars/i);
+  assert.match(localPagesData, /h1Lead: "A firm offer for your car in"/);
+  assert.match(localPagesData, /h1Highlight: "Brisbane"/);
 });
 
 test("promotes both commercial pages in the primary navigation", () => {

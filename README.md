@@ -15,7 +15,7 @@ Marketing + lead-generation website for Carbase, built with [Next.js](https://ne
 | `/blog/[slug]` | Statically generated guide pages with article structured data |
 | `/service-areas` | Brisbane suburb coverage hub |
 | `/service-areas/brisbane` | Permanent redirect to the canonical coverage hub |
-| `/cash-for-cars-brisbane` | Dedicated cash-for-cars Brisbane landing page |
+| `/cash-for-cars-brisbane` | Supporting firm-offer landing page for selling a car in Brisbane (URL kept; it does not target the exact "cash for cars Brisbane" head term) |
 | `/car-removal-brisbane` | Dedicated car-removal Brisbane landing page |
 | `/cash-for-cars-toowoomba`, `/car-removal-toowoomba`, `/service-areas/toowoomba` | Permanent redirects from the retired Toowoomba Region URLs (`next.config.ts`) |
 | `/privacy` | Privacy and retention policy |
